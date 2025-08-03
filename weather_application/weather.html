@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/index.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-400 to-purple-600 text-white p-4">
+  <div class="container mx-auto max-w-4xl">
+    <header class="text-center mb-8">
+      <h1 class="text-4xl font-bold mb-2">Weather Forecast</h1>
+      <p class="text-lg opacity-80">Get real-time weather information for any location</p>
+    </header>
+
+    <div class="weather-card rounded-xl shadow-2xl p-6 mb-8 transition-all duration-300">
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <div class="relative flex-grow">
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Enter city name..." 
+            class="w-full bg-white/20 border border-white/30 rounded-full py-3 px-5 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/50"
+          >
+          <button id="search-btn" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/20 hover:bg-white/30 rounded-full p-2 transition-colors">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <button id="celsius-btn" class="temp-scale active rounded-full px-4 py-2 font-medium">°C</button>
+          <button id="fahrenheit-btn" class="temp-scale rounded-full px-4 py-2 font-medium">°F</button>
+        </div>
+      </div>
+
+      <div id="error-message" class="hidden bg-red-400/30 p-3 rounded-lg mb-4 text-center">
+        <i class="fas fa-exclamation-circle mr-2"></i>
+        <span id="error-text">City not found. Please try another location.</span>
+      </div>
+
+      <div id="current-weather" class="hidden fade-in">
+        <div class="flex flex-col md:flex-row items-center justify-between mb-8">
+          <div>
+            <div class="flex items-center mb-2">
+              <h2 id="location" class="text-3xl font-bold mr-2"></h2>
+              <img id="country-flag" src="" alt="Country flag" class="h-5" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7b69a1c2-8722-45cf-bc5c-ad6762f12b7b.png">
+            </div>
+            <p id="date" class="text-xl opacity-80 mb-1"></p>
+            <p id="desc" class="text-lg capitalize"></p>
+          </div>
+          <div class="flex items-center">
+            <img id="weather-icon" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e0e64b91-0de5-45ce-89cf-6410b35a97e2.png" alt="Current weather conditions" class="h-24 w-24 mr-4">
+            <div class="text-right">
+              <p id="temp" class="text-5xl font-bold"></p>
+              <p id="feels-like" class="opacity-80"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div class="bg-white/10 p-4 rounded-lg">
+            <p class="opacity-80 mb-1">Humidity</p>
+            <p id="humidity" class="text-2xl font-bold"></p>
+          </div>
+          <div class="bg-white/10 p-4 rounded-lg">
+            <p class="opacity-80 mb-1">Wind</p>
+            <p id="wind" class="text-2xl font-bold"></p>
+          </div>
+          <div class="bg-white/10 p-4 rounded-lg">
+            <p class="opacity-80 mb-1">Pressure</p>
+            <p id="pressure" class="text-2xl font-bold"></p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold mt-10 mb-4">5-Day Forecast</h3>
+      <div id="forecast" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"></div>
+    </div>
+
+    <footer class="text-center opacity-70 text-sm mt-8">
+      <p>OpenWeatherMap API</p>
+    </footer>
+  </div>
+</body>
+</html>
+
